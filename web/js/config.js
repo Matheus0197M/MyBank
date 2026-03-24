@@ -21,6 +21,12 @@ async function supabaseQuery(tabela, metodo, dados = null, id = null) {
 
     try {
         const resposta = await fetch(url, options);
+        if(!resposta.ok){
+            const erroDetalhes = await resposta.json();
+            console.error('Erro no Banco de Dados: ', erroDetalhes);
+            throw new Error(erroDetalhes.message || 'Erro na requisição');
+        }
+
         const resultado = await resposta.json();
 
         if (Array.isArray(resultado)) {
@@ -33,6 +39,7 @@ async function supabaseQuery(tabela, metodo, dados = null, id = null) {
 
     } catch (erro) {
         console.error('Erro na requisição:', erro);
-        return [];
+        // return [];
+        throw erro;
     }
 }
